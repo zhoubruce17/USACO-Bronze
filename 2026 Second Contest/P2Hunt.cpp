@@ -4,8 +4,7 @@ int n,k;//n=the number of positions,k=the number of mooves
 int ans=0;//The maximum score
 int ways=0;//The number of boards that achieve the maximum score
 int cnt[21][21][21];//The number of identical mooves
-int sum[1<<20];//After SOS DP,sum[mask] is the score of this board
-
+int sum[(1<<20)+6];//After SOS DP,sum[mask] is the score of this board
 void preprocess(){
     //Convert each MOO condition into four simpler conditions using inclusion-exclusion
     //MOO=M??-MM?-M?M+MMM (? means either M or O)
@@ -15,12 +14,10 @@ void preprocess(){
         for(int yi=1;yi<=n;yi++){
             for(int zi=yi+1;zi<=n;zi++){
                 if(cnt[xi][yi][zi]==0)continue;
-
                 int xMask=1<<(xi-1);//Only xi must be M
                 int xyMask=xMask|(1<<(yi-1));//Both xi and yi must be M
                 int xzMask=xMask|(1<<(zi-1));//Both xi and zi must be M
                 int xyzMask=xyMask|(1<<(zi-1));//All three positions must be M
-
                 //Inclusion-exclusion: add valid candidates,remove invalid ones
                 sum[xMask]+=cnt[xi][yi][zi];//M??
                 sum[xyMask]-=cnt[xi][yi][zi];//-MM?
