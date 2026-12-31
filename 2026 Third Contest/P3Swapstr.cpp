@@ -79,16 +79,13 @@ int main(){
 }
 //The brute-force algorithm barely passed all test cases, but it still got AC!
 /*
-
 #include<iostream>
 #include<algorithm>
 #include<vector>
 #include<array>
-
 int T;//Number of test cases
 std::string s[1009];//All strings, indexed from 1
 std::vector<std::array<int,4>> ops;//Store all swap operations
-
 void solve(int n,int m,std::string t){
     ops.clear();//Reset operations for each test case
     //No operations needed if s1 already matches t
